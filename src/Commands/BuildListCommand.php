@@ -1,0 +1,53 @@
+<?php
+
+namespace Pantheon\TerminusSiteLogs\Commands;
+
+use Pantheon\Terminus\Commands\StructuredListTrait;
+use Pantheon\TerminusSiteLogs\Build\BuildAwareTrait;
+
+/**
+ * Fetch the list of builds for a site.
+ */
+class BuildListCommand extends BuildBaseCommand
+{
+
+    use BuildAwareTrait;
+    use StructuredListTrait;
+
+    /**
+     * Print the list of builds to the log.
+     *
+     * @authorize
+     * @filter-output
+     * 
+     * @command build:list
+     * @alias builds
+     * 
+     * @field-labels
+     *   id: ID
+     *   status: Status
+     *   branch: Branch
+     *   created: Created
+     *   completed: Completed
+     * 
+     * @return \Consolidation\OutputFormatters\StructuredData\RowsOfFields
+     * 
+     * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
+     */
+    public function buildList($site_env)
+    {
+        $this->requireSiteIsNotFrozen($site_env);
+
+        $site = $this->getSiteById($site_env);
+        $env = explode('.', $site_env)[1];
+
+        $this->builds()->fetch(
+            $this->getBuildLogsFromUrl(
+                sprintf('/api/sites/%s/environment/%s/build/list', $site->id, $env)
+                )
+        );
+
+        return $this->getRowsOfFields($this->builds);
+    }
+
+}
