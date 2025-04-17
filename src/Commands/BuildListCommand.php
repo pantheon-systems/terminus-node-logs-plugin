@@ -33,8 +33,15 @@ class BuildListCommand extends BuildBaseCommand
      * @return \Consolidation\OutputFormatters\StructuredData\RowsOfFields
      * 
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
+     * @option string $status Filter by build status. Valid values: SUCCESS, FAILURE, WORKING, TIMEOUT.
+     * @option string $branch Filter by branch name.
+     * @option string $limit Limit the number of builds returned.
      */
-    public function buildList($site_env)
+    public function buildList($site_env, $options = [
+        "status" => null,
+        "limit" => 10,
+        "branch" => null,
+    ])
     {
         $this->requireSiteIsNotFrozen($site_env);
 
@@ -43,8 +50,12 @@ class BuildListCommand extends BuildBaseCommand
 
         $this->builds()->fetch(
             $this->getBuildLogsFromUrl(
-                sprintf('/api/sites/%s/environment/%s/build/list', $site->id, $env)
-                )
+                sprintf('/api/sites/%s/environment/%s/build/list?%s', $site->id, $env, http_build_query([
+                        'status' => $options['status'],
+                        'limit'=> $options['limit'],
+                        'branch' => $options['branch'],
+                ]))
+            )
         );
 
         return $this->getRowsOfFields($this->builds);

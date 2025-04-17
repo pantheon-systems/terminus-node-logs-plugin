@@ -12,20 +12,22 @@ use Pantheon\Terminus\Models\TerminusModel;
 class Build extends TerminusModel
 {
 
-  public const PRETTY_NAME = 'build';
+    public const PRETTY_NAME = 'build';
 
     /**
-     * Construct an immutable build.
+     * Modify response data between fetch and assignment
+     *
+     * @param object $data attributes received from API response
+     *
+     * @return object $data
      */
-    public function __construct($build = null, array $options = [])
+    protected function parseAttributes($data)
     {
-      parent::__construct(null, $options);
-      $this->id = $build->id;
-      $this->attributes = (object)[
-        'id' => $build->id,
-        'status' => $build->status,
-        'branch' => $build->environment->branch,
-        'created' => $build->created,
-      ];
+        return [
+            'id' => $data->id,
+            'status' => $data->status,
+            'branch' => $data->environment->branch,
+            'created' => $data->created,
+        ];
     }
 }
