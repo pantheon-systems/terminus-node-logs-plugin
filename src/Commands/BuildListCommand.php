@@ -48,6 +48,11 @@ class BuildListCommand extends BuildBaseCommand
         $site = $this->getSiteById($site_env);
         $env = explode('.', $site_env)[1];
 
+        if ($env == "") {
+            $this->log()->error('Please provide a valid environment to list the builds.');
+            return;
+        }
+
         $this->builds()->fetch(
             $this->getBuildLogsFromUrl(
                 sprintf('/api/sites/%s/environment/%s/build/list?%s', $site->id, $env, http_build_query([
