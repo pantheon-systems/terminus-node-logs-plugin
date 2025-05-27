@@ -26,7 +26,7 @@ class BuildListCommand extends BuildBaseCommand
      * @field-labels
      *   id: ID
      *   status: Status
-     *   branch: Branch
+     *   branch: Branch or tag name
      *   created: Created
      *   completed: Completed
      * 
@@ -34,7 +34,7 @@ class BuildListCommand extends BuildBaseCommand
      * 
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
      * @option string $status Filter by build status. Valid values: SUCCESS, FAILURE, WORKING, TIMEOUT.
-     * @option string $branch Filter by branch name.
+     * @option string $branch Filter by branch or tag name.
      * @option string $limit Limit the number of builds returned.
      */
     public function buildList($site_env, $options = [
@@ -53,16 +53,20 @@ class BuildListCommand extends BuildBaseCommand
             return;
         }
 
-        $this->builds()->fetch(
-            $this->getBuildLogsFromUrl(
-                sprintf('/api/sites/%s/environment/%s/build/list?%s', $site->id, $env, http_build_query([
-                        'status' => $options['status'],
-                        'limit'=> $options['limit'],
-                        'branch' => $options['branch'],
-                ]))
-            )
+        $builds = $this->getBuildLogsFromUrl(
+            sprintf('/api/sites/%s/environment/%s/build/list?%s', $site->id, $env, http_build_query([
+                    'status' => $options['status'],
+                    'limit'=> $options['limit'],
+                    'branch' => $options['branch'],
+            ]))
         );
 
+        if (empty($builds)) {
+            $this->log()->notice(sprintf('No builds found for the "%s" environment.', $env));
+            return;
+        }
+
+        $this->builds()->fetch($builds);
         return $this->getRowsOfFields($this->builds);
     }
 
