@@ -1,8 +1,8 @@
 <?php
 
-namespace Pantheon\TerminusSiteLogs\Commands;
+namespace Pantheon\TerminusNodeLogs\Commands;
 
-use Pantheon\TerminusSiteLogs\Build\BuildAwareTrait;
+use Pantheon\TerminusNodeLogs\Build\BuildAwareTrait;
 
 /**
  * Fetch the build log for a site.
@@ -16,10 +16,10 @@ class BuildGetCommand extends BuildBaseCommand
      * Print the build log.
      *
      * @authorize
-     * 
+     *
      * @command build:get
      * @alias build
-     * 
+     *
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
      * @param string $build_id Build ID
      */

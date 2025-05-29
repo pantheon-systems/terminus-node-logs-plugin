@@ -1,15 +1,15 @@
 <?php
 
-namespace Pantheon\TerminusSiteLogs\Build;
+namespace Pantheon\TerminusNodeLogs\Build;
 
-use Pantheon\TerminusSiteLogs\Collections\Builds;
+use Pantheon\TerminusNodeLogs\Collections\Builds;
 
 /**
  * Interface BuildAwareInterface.
  *
  * Provides an interface for commands that need access to builds.
  *
- * @package Pantheon\TerminusSiteLogs\Build
+ * @package Pantheon\TerminusNodeLogs\Build
  */
 interface BuildAwareInterface
 {
