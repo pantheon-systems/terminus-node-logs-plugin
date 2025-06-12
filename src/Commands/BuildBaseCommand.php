@@ -1,13 +1,13 @@
 <?php
 
-namespace Pantheon\TerminusSiteLogs\Commands;
+namespace Pantheon\TerminusNodeLogs\Commands;
 
 use Pantheon\Terminus\Commands\Import\SiteCommand;
 use Pantheon\Terminus\Request\RequestAwareInterface;
 use Pantheon\Terminus\Request\RequestAwareTrait;
 use Pantheon\Terminus\Site\SiteAwareInterface;
 use Pantheon\Terminus\Site\SiteAwareTrait;
-use Pantheon\TerminusSiteLogs\Build\BuildAwareTrait;
+use Pantheon\TerminusNodeLogs\Build\BuildAwareTrait;
 
 /**
  * Fetch the list of builds for a site.

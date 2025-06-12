@@ -1,9 +1,9 @@
 <?php
 
-namespace Pantheon\TerminusSiteLogs\Commands;
+namespace Pantheon\TerminusNodeLogs\Commands;
 
 use Pantheon\Terminus\Commands\StructuredListTrait;
-use Pantheon\TerminusSiteLogs\Build\BuildAwareTrait;
+use Pantheon\TerminusNodeLogs\Build\BuildAwareTrait;
 
 /**
  * Fetch the list of builds for a site.
@@ -19,19 +19,19 @@ class BuildListCommand extends BuildBaseCommand
      *
      * @authorize
      * @filter-output
-     * 
+     *
      * @command build:list
      * @alias builds
-     * 
+     *
      * @field-labels
      *   id: ID
      *   status: Status
      *   branch: Branch or tag name
      *   created: Created
      *   completed: Completed
-     * 
+     *
      * @return \Consolidation\OutputFormatters\StructuredData\RowsOfFields
-     * 
+     *
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
      * @option string $status Filter by build status. Valid values: SUCCESS, FAILURE, WORKING, TIMEOUT.
      * @option string $branch Filter by branch or tag name.

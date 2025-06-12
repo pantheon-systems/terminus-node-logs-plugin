@@ -1,16 +1,16 @@
 <?php
 
-namespace Pantheon\TerminusSiteLogs\Collections;
+namespace Pantheon\TerminusNodeLogs\Collections;
 
 use Consolidation\Config\ConfigAwareTrait;
 use Pantheon\Terminus\Collections\TerminusCollection;
 use Pantheon\Terminus\Request\RequestAwareTrait;
-use Pantheon\TerminusSiteLogs\Models\Build;
+use Pantheon\TerminusNodeLogs\Models\Build;
 
 /**
  * Class Sites.
  *
- * @package Pantheon\TerminusSiteLogs\Collections
+ * @package Pantheon\TerminusNodeLogs\Collections
  */
 class Builds extends TerminusCollection
 {

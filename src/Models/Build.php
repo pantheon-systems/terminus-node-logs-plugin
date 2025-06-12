@@ -1,13 +1,13 @@
 <?php
 
-namespace Pantheon\TerminusSiteLogs\Models;
+namespace Pantheon\TerminusNodeLogs\Models;
 
 use Pantheon\Terminus\Models\TerminusModel;
 
 /**
  * Class Build
  *
- * @package Pantheon\TerminusSiteLogs\Models
+ * @package Pantheon\TerminusNodeLogs\Models
  */
 class Build extends TerminusModel
 {

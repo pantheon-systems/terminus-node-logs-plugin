@@ -1,16 +1,16 @@
 <?php
 
-namespace Pantheon\TerminusSiteLogs\Build;
+namespace Pantheon\TerminusNodeLogs\Build;
 
 use League\Container\ContainerAwareTrait;
-use Pantheon\TerminusSiteLogs\Collections\Builds;
+use Pantheon\TerminusNodeLogs\Collections\Builds;
 
 /**
  * Class BuildAwareTrait.
  *
  * Implements the BuildAwareInterface for dependency injection of the Builds collection.
  *
- * @package Pantheon\TerminusSiteLogs\Build
+ * @package Pantheon\TerminusNodeLogs\Build
  */
 trait BuildAwareTrait
 {

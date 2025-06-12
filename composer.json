@@ -1,10 +1,10 @@
 {
-    "name": "pantheon-systems/terminus-site-logs",
-    "description": "Pantheon site logs plugin",
+    "name": "pantheon-systems/terminus-node-logs-plugin",
+    "description": "Terminus plugin for viewing nodejs logs",
     "type": "terminus-plugin",
     "license": "MIT",
     "autoload": {
-        "psr-4": { "Pantheon\\TerminusSiteLogs\\": "src" }
+        "psr-4": { "Pantheon\\TerminusNodeLogs\\": "src" }
     },
     "require-dev": {
         "phpunit/phpunit": "^9",
@@ -15,7 +15,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Pantheon\\TerminusSiteLogs\\Tests\\Unit\\": "tests/unit/"
+            "Pantheon\\TerminusNodeLogs\\Tests\\Unit\\": "tests/unit/"
         }
     },
     "scripts": {
