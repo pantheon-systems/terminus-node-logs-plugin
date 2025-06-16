@@ -7,18 +7,16 @@ use Pantheon\TerminusNodeLogs\Build\BuildAwareTrait;
 /**
  * Fetch the build log for a site.
  */
-class BuildGetCommand extends BuildBaseCommand
+class NodeLogsBuildGetCommand extends NodeLogsBaseCommand
 {
-
-    use BuildAwareTrait;
 
     /**
      * Print the build log.
      *
      * @authorize
      *
-     * @command build:get
-     * @alias build
+     * @command node:logs:build:get
+     * @alias nlbg
      *
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
      * @param string $build_id Build ID
@@ -30,7 +28,7 @@ class BuildGetCommand extends BuildBaseCommand
         $site = $this->getSiteById($site_env);
 
         $this->output()->writeln(
-          $this->getBuildLogsFromUrl(
+          $this->getFromUrl(
             sprintf('/api/sites/%s/build/%s/log', $site->id, $build_id)
           ),
         );

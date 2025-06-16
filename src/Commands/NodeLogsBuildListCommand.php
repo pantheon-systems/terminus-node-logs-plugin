@@ -8,7 +8,7 @@ use Pantheon\TerminusNodeLogs\Build\BuildAwareTrait;
 /**
  * Fetch the list of builds for a site.
  */
-class BuildListCommand extends BuildBaseCommand
+class NodeLogsBuildListCommand extends NodeLogsBaseCommand
 {
 
     use BuildAwareTrait;
@@ -20,13 +20,13 @@ class BuildListCommand extends BuildBaseCommand
      * @authorize
      * @filter-output
      *
-     * @command build:list
-     * @alias builds
+     * @command node:logs:build:list
+     * @alias nlbl
      *
      * @field-labels
      *   id: ID
      *   status: Status
-     *   branch: Branch or tag name
+     *   branch: Branch/Tag
      *   created: Created
      *   completed: Completed
      *
@@ -53,7 +53,7 @@ class BuildListCommand extends BuildBaseCommand
             return;
         }
 
-        $builds = $this->getBuildLogsFromUrl(
+        $builds = $this->getFromUrl(
             sprintf('/api/sites/%s/environment/%s/build/list?%s', $site->id, $env, http_build_query([
                     'status' => $options['status'],
                     'limit'=> $options['limit'],
