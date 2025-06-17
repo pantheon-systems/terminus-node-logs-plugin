@@ -33,7 +33,7 @@ class NodeLogsBuildListCommand extends NodeLogsBaseCommand
      * @return \Consolidation\OutputFormatters\StructuredData\RowsOfFields
      *
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
-     * @option string $status Filter by build status. Valid values: SUCCESS, FAILURE, WORKING, TIMEOUT.
+     * @option string $status Filter by build status. Valid values: SUCCESS, FAILURE, WORKING, TIMEOUT, DEPLOYMENT_FAILURE.
      * @option string $branch Filter by branch or tag name.
      * @option string $limit Limit the number of builds returned.
      */
