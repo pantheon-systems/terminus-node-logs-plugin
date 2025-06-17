@@ -15,35 +15,16 @@ Adds commands 'hello' and 'auth:hello' to Terminus. Learn more about Terminus Pl
 These commands require no configuration
 
 ## Usage
-* `terminus hello`
-* `terminus auth:hello`
+* `terminus node:logs:build:list [<site>.<env>]`
+* `terminus node:logs:build:get <site>.<env> <build_id> [<destination>]`
+* `terminus node:logs:runtime:get <site>.<env>`
 
 ## Installation
 
 To install this plugin using Terminus 3:
 ```
-terminus self:plugin:install terminus-plugin-example
+terminus self:plugin:install terminus-node-logs-plugin
 ```
-
-On older versions of Terminus:
-```
-mkdir -p ~/.terminus/plugins
-curl https://github.com/pantheon-systems/terminus-plugin-example/archive/2.x.tar.gz -L | tar -C ~/.terminus/plugins -xvz
-```
-
-## Testing
-This example project includes four testing targets:
-
-* `composer lint`: Syntax-check all php source files.
-* `composer cs`: Code-style check.
-* `composer unit`: Run unit tests with phpunit
-* `composer functional`: Run functional test with bats
-
-To run all tests together, use `composer test`.
-
-Note that prior to running the tests, you should first run:
-* `composer install`
-* `composer install-tools`
 
 ## Help
-Run `terminus help auth:hello` for help.
+Run `terminus help node:logs:build:list` for help.

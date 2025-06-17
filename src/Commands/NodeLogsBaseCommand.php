@@ -12,7 +12,7 @@ use Pantheon\TerminusNodeLogs\Build\BuildAwareTrait;
 /**
  * Fetch the list of builds for a site.
  */
-class BuildBaseCommand extends SiteCommand implements SiteAwareInterface, RequestAwareInterface
+class NodeLogsBaseCommand extends SiteCommand implements SiteAwareInterface, RequestAwareInterface
 {
 
     use BuildAwareTrait;
@@ -20,13 +20,13 @@ class BuildBaseCommand extends SiteCommand implements SiteAwareInterface, Reques
     use RequestAwareTrait;
 
     /**
-     * Get build data from a given url.
+     * Get data from a given url.
      *
-     * @param string $url Logs url to get logs from.
+     * @param string $url Url to get data from.
      *
      * @return array|string|null
      */
-    public function getBuildLogsFromUrl(string $url)
+    public function getFromUrl(string $url)
     {
         $protocol = $this->getConfig()->get('protocol');
         $host = $this->getConfig()->get('host');
