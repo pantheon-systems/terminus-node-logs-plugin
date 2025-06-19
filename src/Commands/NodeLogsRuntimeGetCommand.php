@@ -53,6 +53,13 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
                     );
                     break;
                 default:
+                    switch (gettype($log->payload)) {
+                        case 'object':
+                        case 'array':
+                            $log->payload = json_encode($log->payload, JSON_PRETTY_PRINT);
+                            break;
+                    }
+
                     $logs_str .= sprintf(
                         "[%s] %s\n",
                         $date_time,
