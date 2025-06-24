@@ -19,11 +19,11 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
      * @alias nlrg
      *
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
-     * @option string $logName Filter by log name. Valid values: requests, stdout, stderr, varlog/system.
-     * @option string $severity Filter by log severity. Valid values: default, debug, info, notice, warning, error, critical, alert, emergency.
+     * @option string log-name Filter by log name. Valid values: requests, stdout, stderr, system.
+     * @option string severity Filter by log severity. Valid values: default, debug, info, notice, warning, error, critical, alert, emergency.
      */
     public function runtimeGet($site_env, $options = [
-        'logName' => '',
+        'log-name' => '',
         'severity' => '',
     ])
     {
@@ -35,8 +35,8 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
         $url = sprintf('/api/sites/%s/environment/%s/run/log', $site->id, $env);
 
         $query = [];
-        if (!empty($options['logName'])) {
-            $query['logName'] = $options['logName'];
+        if (!empty($options['log-name'])) {
+            $query['logName'] = ($options['log-name'] == "system") ? "varlog/system" : $options['log-name'];
         }
 
         if (!empty($options['severity'])) {
