@@ -52,7 +52,7 @@ class Builds extends TerminusCollection
                 }
                 $error_message = "Fetch failed {file}:{line} \$model_data expected as object but returned as {type}.";
                 $error_message .= "\nUnexpected value: {model_data_str}";
-                $trace = debug_backtrace();
+                $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS);
                 $context = [
                     'file' => $trace[0]['file'],
                     'line' => $trace[0]['line'],

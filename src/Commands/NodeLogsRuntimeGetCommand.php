@@ -11,7 +11,7 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
 {
 
     /**
-     * Print the run time log.
+     * Print the run time log for last 24 hours.
      *
      * @authorize
      *
@@ -19,17 +19,35 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
      * @alias nlrg
      *
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
+     * @option string log-name Filter by log name. Valid values: requests, stdout, stderr, system.
+     * @option string severity Filter by log severity. Valid values: default, debug, info, notice, warning, error, critical, alert, emergency.
      */
-    public function runtimeGet($site_env)
+    public function runtimeGet($site_env, $options = [
+        'log-name' => '',
+        'severity' => '',
+    ])
     {
         $this->requireSiteIsNotFrozen($site_env);
 
         $site = $this->getSiteById($site_env);
         $env = explode('.', $site_env)[1];
 
-        $logs = $this->getFromUrl(
-                sprintf('/api/sites/%s/environment/%s/run/log', $site->id, $env)
-        );
+        $url = sprintf('/api/sites/%s/environment/%s/run/log', $site->id, $env);
+
+        $query = [];
+        if (!empty($options['log-name'])) {
+            $query['logName'] = ($options['log-name'] == "system") ? "varlog/system" : $options['log-name'];
+        }
+
+        if (!empty($options['severity'])) {
+            $query['severity'] = $options['severity'];
+        }
+
+        if (!empty($query)) {
+            $url .= '?' . http_build_query($query);
+        }
+
+        $logs = $this->getFromUrl($url);
 
         if (empty($logs)) {
             $this->output()->writeln(
