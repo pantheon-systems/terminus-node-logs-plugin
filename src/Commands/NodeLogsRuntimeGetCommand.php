@@ -16,7 +16,7 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
      * @authorize
      *
      * @command node:logs:runtime:get
-     * @alias nlrg
+     * @alias nlrg, node:logs:runtime
      *
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
      * @option string log-name Filter by log name. Valid values: requests, stdout, stderr, system.
