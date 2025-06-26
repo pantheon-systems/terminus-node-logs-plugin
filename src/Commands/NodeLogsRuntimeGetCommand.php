@@ -21,10 +21,12 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
      * @param string $site_env Site & environment in the format `site-name.env` (only Test or Live environment)
      * @option string log-name Filter by log name. Valid values: requests, stdout, stderr, system.
      * @option string severity Filter by log severity. Valid values: default, debug, info, notice, warning, error, critical, alert, emergency.
+     * @option bool exclude-requests Exclude requests logs from the output. Default: false.
      */
     public function runtimeGet($site_env, $options = [
         'log-name' => '',
         'severity' => '',
+        'exclude-requests' => '',
     ])
     {
         $this->requireSiteIsNotFrozen($site_env);
@@ -43,47 +45,21 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
             $query['severity'] = $options['severity'];
         }
 
+        if (!empty($options['exclude-requests'])) {
+            $query['exclude-requests'] = "true";
+        }
+
         if (!empty($query)) {
             $url .= '?' . http_build_query($query);
         }
 
-        $logs = $this->getFromUrl($url);
+        $logs_str = $this->getFromUrl($url);
 
-        if (empty($logs)) {
+        if ($logs_str == "") {
             $this->output()->writeln(
                 sprintf('<error>No run time logs found for %s in the last 24 hours.</error>', $site_env)
             );
             return;
-        }
-
-        $logs_str = '';
-        foreach ($logs as $log) {
-            $date = new \DateTime($log->timestamp);
-            $date_time = $date->format('Y-m-d H:i:s');
-            switch ($log->logName) {
-                case 'requests':
-                    $logs_str .= sprintf(
-                        "[%s] %s %s %sms\n",
-                        $date_time,
-                        $log->httpRequest->method,
-                        $log->httpRequest->path,
-                        $log->httpRequest->latency/1000000
-                    );
-                    break;
-                default:
-                    switch (gettype($log->payload)) {
-                        case 'object':
-                        case 'array':
-                            $log->payload = json_encode($log->payload, JSON_PRETTY_PRINT);
-                            break;
-                    }
-
-                    $logs_str .= sprintf(
-                        "[%s] %s\n",
-                        $date_time,
-                        $log->payload
-                    );
-            }
         }
 
         $this->output()->writeln($logs_str);
