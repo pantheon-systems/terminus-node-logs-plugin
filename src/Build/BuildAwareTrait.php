@@ -38,11 +38,10 @@ trait BuildAwareTrait
     public function builds(): Builds
     {
         if (!$this->builds) {
-            $container = $this->getContainer();
-            $container->share('builds', Builds::class);
-            $container->inflector(BuildAwareInterface::class)
-                ->invokeMethod('setBuilds', ['builds']);
-            $this->builds = $container->get("builds");
+            $nickname = \uniqid(__FUNCTION__ . "-");
+            $this->getContainer()->add($nickname, Builds::class)
+                ->addArgument(['builds' => $this]);
+            $this->builds = $this->getContainer()->get($nickname);
         }
 
         return $this->builds;
