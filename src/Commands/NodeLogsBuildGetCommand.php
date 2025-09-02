@@ -27,11 +27,13 @@ class NodeLogsBuildGetCommand extends NodeLogsBaseCommand
 
         $site = $this->getSiteById($site_env);
 
-        $this->output()->writeln(
-          $this->getFromUrl(
+        $text = $this->getFromUrl(
             sprintf('/api/sites/%s/build/%s/log', $site->id, $build_id)
-          ),
         );
+
+        if ($text) {
+            $this->output()->writeln($text);
+        }
     }
 
 }
