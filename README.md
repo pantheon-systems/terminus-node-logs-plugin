@@ -4,7 +4,7 @@
 
 [![Terminus v4.x Compatible](https://img.shields.io/badge/terminus-4.x%20--%203.x-green.svg)]
 
-A plugin to access builds and logs for Node sites in Pantheon.
+A plugin to access builds and runtime logs for Node.js sites on Pantheon. Though this plugin is written generically to report logs from build steps and containers running Node.js-based sites, Next.js is the only framework that Pantheon officially supports.
 
 ## Configuration
 
