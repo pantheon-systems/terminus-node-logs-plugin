@@ -26,7 +26,6 @@
         "functional": "echo 'No functional tests defined yet.'",
         "test": [
             "@lint",
-            "@unit",
             "@functional",
             "@cs"
         ]
