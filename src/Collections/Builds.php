@@ -77,5 +77,4 @@ class Builds extends TerminusCollection
         }
         return $this;
     }
-
 }
