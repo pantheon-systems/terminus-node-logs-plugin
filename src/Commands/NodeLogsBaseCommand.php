@@ -52,5 +52,4 @@ class NodeLogsBaseCommand extends SiteCommand implements SiteAwareInterface, Req
 
         return $data;
     }
-
 }

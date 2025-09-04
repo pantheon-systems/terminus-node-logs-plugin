@@ -64,5 +64,4 @@ class NodeLogsRuntimeGetCommand extends NodeLogsBaseCommand
 
         $this->output()->writeln($logs_str);
     }
-
 }

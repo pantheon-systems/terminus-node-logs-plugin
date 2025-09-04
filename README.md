@@ -1,14 +1,10 @@
-# Terminus Plugin Example
+# Terminus Node Logs Plugin
 
-[![CircleCI](https://circleci.com/gh/pantheon-systems/terminus-plugin-example.svg?style=shield)](https://circleci.com/gh/pantheon-systems/terminus-plugin-example)
 [![Actively Maintained](https://img.shields.io/badge/Pantheon-Actively_Maintained-yellow?logo=pantheon&color=FFDC28)](https://pantheon.io/docs/oss-support-levels#actively-maintained-support)
 
-[![Terminus v2.x - v3.x Compatible](https://img.shields.io/badge/terminus-2.x%20--%203.x-green.svg)](https://github.com/pantheon-systems/terminus-plugin-example/tree/2.x)
+[![Terminus v4.x Compatible](https://img.shields.io/badge/terminus-4.x%20--%203.x-green.svg)]
 
-A simple plugin for Terminus-CLI to demonstrate how to add new commands.
-
-Adds commands 'hello' and 'auth:hello' to Terminus. Learn more about Terminus Plugins in the
-[Terminus Plugins documentation](https://pantheon.io/docs/terminus/plugins)
+A plugin to access builds and runtime logs for Node.js sites on Pantheon. Though this plugin is written generically to report logs from build steps and containers running Node.js-based sites, Next.js is the only framework that Pantheon officially supports.
 
 ## Configuration
 
@@ -21,10 +17,26 @@ These commands require no configuration
 
 ## Installation
 
-To install this plugin using Terminus 3:
+To install this plugin using Terminus 4:
 ```
 terminus self:plugin:install terminus-node-logs-plugin
 ```
+
+## Build statuses
+
+Builds may have the following statuses. Please note that a build is actually a two steps process: "Build" and "Deploy" as described in the following statuses table:
+
+| Status             | Description                                                                                                                                |
+|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| BUILD_QUEUED       | A build process has been queued.                                                                                                           |
+| BUILD_WORKING      | A build process is currently in progress.                                                                                                  |
+| BUILD_FAILURE      | A build process has failed. See logs for details.                                                                                          |
+| BUILD_SUCCESS      | A build process has succeeded. This status should not be that common as it should be almost immediately replaced by a DEPLOYMENT_* status. |
+| DEPLOYMENT_QUEUED  | A deployment process has been queued.                                                                                                      |
+| DEPLOYMENT_WORKING | A deployment process is currently in progress.                                                                                             |
+| DEPLOYMENT_FAILURE | A deployment process has failed.                                                                                                           |
+| DEPLOYMENT_SUCCESS | A deployment process has succeeded.                                                                                                           |
+
 
 ## Help
 Run `terminus help node:logs:build:list` for help.

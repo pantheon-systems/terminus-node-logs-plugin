@@ -69,5 +69,4 @@ class NodeLogsBuildListCommand extends NodeLogsBaseCommand
         $this->builds()->fetch($builds);
         return $this->getRowsOfFields($this->builds);
     }
-
 }

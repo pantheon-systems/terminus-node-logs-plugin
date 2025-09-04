@@ -35,5 +35,4 @@ class NodeLogsBuildGetCommand extends NodeLogsBaseCommand
             $this->output()->writeln($text);
         }
     }
-
 }
