@@ -33,6 +33,8 @@ class NodeLogsBuildGetCommand extends NodeLogsBaseCommand
 
         if ($text) {
             $this->output()->writeln($text);
+        } else {
+            $this->output()->writeln('This build is queued. Logs will display once they are available.');
         }
     }
 }
