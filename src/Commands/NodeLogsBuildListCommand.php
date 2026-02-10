@@ -27,6 +27,7 @@ class NodeLogsBuildListCommand extends NodeLogsBaseCommand
      *   id: ID
      *   status: Status
      *   branch: Branch/Tag
+     *   commit: Commit
      *   created: Created
      *   completed: Completed
      *

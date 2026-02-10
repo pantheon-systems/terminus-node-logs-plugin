@@ -27,6 +27,7 @@ class Build extends TerminusModel
             'id' => $data->id,
             'status' => $data->status,
             'branch' => $data->environment->branch,
+            'commit' => $data->commit ?? '',
             'created' => $data->created,
         ];
     }
