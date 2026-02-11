@@ -7,15 +7,13 @@ use Pantheon\Terminus\Request\RequestAwareInterface;
 use Pantheon\Terminus\Request\RequestAwareTrait;
 use Pantheon\Terminus\Site\SiteAwareInterface;
 use Pantheon\Terminus\Site\SiteAwareTrait;
-use Pantheon\TerminusNodeLogs\Build\BuildAwareTrait;
 
 /**
- * Fetch the list of builds for a site.
+ * Base command for Node.js logs functionality.
  */
 class NodeLogsBaseCommand extends SiteCommand implements SiteAwareInterface, RequestAwareInterface
 {
 
-    use BuildAwareTrait;
     use SiteAwareTrait;
     use RequestAwareTrait;
 

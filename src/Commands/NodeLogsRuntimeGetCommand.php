@@ -2,8 +2,6 @@
 
 namespace Pantheon\TerminusNodeLogs\Commands;
 
-use Pantheon\TerminusNodeLogs\Build\BuildAwareTrait;
-
 /**
  * Fetch the run time logs for a site.
  */
