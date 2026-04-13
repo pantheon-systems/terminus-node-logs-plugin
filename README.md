@@ -1,6 +1,8 @@
 # Terminus Node Logs Plugin
 
-[![Actively Maintained](https://img.shields.io/badge/Pantheon-Actively_Maintained-yellow?logo=pantheon&color=FFDC28)](https://pantheon.io/docs/oss-support-levels#actively-maintained-support)
+[![Deprecated](https://img.shields.io/badge/Pantheon-Deprecated-yellow?logo=pantheon&color=FFDC28)](https://pantheon.io/docs/oss-support-levels#deprecated)
+
+**⚠️ This plugin is deprecated. Node logs functionality has been absorbed into [Terminus](https://github.com/pantheon-systems/terminus) core. Please use the built-in Terminus node logs commands instead.**
 
 [![Terminus v4.x Compatible](https://img.shields.io/badge/terminus-4.x%20--%203.x-green.svg)]
 
