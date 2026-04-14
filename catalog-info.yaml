@@ -1,0 +1,12 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: terminus-node-logs-plugin
+  description: terminus-node-logs-plugin component
+  annotations:
+    github.com/project-slug: pantheon-systems/terminus-node-logs-plugin
+spec:
+  type: service
+  lifecycle: production
+  owner: developer-experience
