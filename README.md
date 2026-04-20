@@ -4,7 +4,7 @@
 
 **⚠️ This plugin is deprecated. Node logs functionality has been absorbed into [Terminus](https://github.com/pantheon-systems/terminus) core. Please use the built-in Terminus node logs commands instead.**
 
-[![Terminus v4.x Compatible](https://img.shields.io/badge/terminus-4.x%20--%203.x-green.svg)]
+[![Terminus v4.x Compatible](https://img.shields.io/badge/terminus-4.x%20--%203.x-green.svg)](https://github.com/pantheon-systems/terminus)
 
 A plugin to access builds and runtime logs for Node.js sites on Pantheon. Though this plugin is written generically to report logs from build steps and containers running Node.js-based sites, Next.js is the only framework that Pantheon officially supports.
 
